@@ -35,7 +35,7 @@ def init_db():
         items=[('Minimal Brand Kit','A clean identity starter pack with logo layouts, colour palette and brand guidelines.',18,'Design Assets','✳',1),('Notion Productivity OS','A practical workspace for goals, projects, habits and weekly planning.',12,'Templates','▦',1),('The Freelance Playbook','A concise guide to proposals, pricing, client onboarding and delivery.',9,'E-books','▤',0),('Portfolio Website UI Kit','Responsive portfolio components and polished page layouts.',24,'Templates','◈',1),('Python Starter Bundle','Beginner-friendly exercises, examples and project worksheets.',15,'Development','⌘',0),('Social Media Pack','Editable post and story templates for consistent campaigns.',14,'Design Assets','✺',0)]
         for t,d,p,cat,cover,f in items:
             cid=c.execute('select id from categories where name=?',(cat,)).fetchone()['id']; c.execute('insert into products(title,description,price,category_id,cover,featured) values(?,?,?,?,?,?)',(t,d,p,cid,cover,f))
-    if not c.execute("select id from users where email='siyam@marketplace.test'").fetchone(): c.execute('insert into users(name,email,password_hash,role) values(?,?,?,?)',('Marketplace Admin','admin@marketplace.test',pw_hash('siyam123!'),'admin'))
+    if not c.execute("select id from users where email='admin@marketplace.test'").fetchone(): c.execute('insert into users(name,email,password_hash,role) values(?,?,?,?)',('Marketplace Admin','admin@marketplace.test',pw_hash('admin123!'),'admin'))
     c.commit(); c.close()
 
 def esc(x): return html.escape(str(x if x is not None else ''))
